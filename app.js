@@ -61,9 +61,10 @@ function addToCart(productId){
      cart.push(product);
   }
 }
-addToCart(2);
-addToCart(4);
-addToCart(6);
+addToCart(2)
+addToCart(3)
+addToCart(6)
+
 console.log(cart)
 
 function removeFromCart(productId){
@@ -75,9 +76,7 @@ function removeFromCart(productId){
     console.log("Product removed from cart")
     }
 }
-removeFromCart(4);
-//removeFromCart(2);
-removeFromCart(6);
+removeFromCart(3)
   console.log(cart) 
 
   function displayCart(){
@@ -91,6 +90,23 @@ removeFromCart(6);
     });
     }
   }
-  displayCart();
 
-    
+  function getTotal(){
+   let total = cart.reduce((total,item) => {
+      return total + item.price;  
+    },
+    0
+);
+    console.log(`Total : ₹${total}`)
+  }
+
+  function addMultipleItems(...productId) {
+    productId.forEach(id => {
+        addToCart(id);
+    });
+}
+addMultipleItems(1,3,5);
+displayCart();
+getTotal();
+
+
