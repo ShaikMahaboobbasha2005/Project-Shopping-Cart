@@ -108,5 +108,3 @@ removeFromCart(3)
 addMultipleItems(1,3,5);
 displayCart();
 getTotal();
-
-
